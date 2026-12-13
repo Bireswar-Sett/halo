@@ -198,6 +198,14 @@ def test_the_grouped_body_carries_a_cached_state_as_upstreams():
     assert _rel(ours, upstream) < _EXACT
 
 
+def test_the_grouped_body_does_not_copy_group_coefficients_per_head():
+    """The diagonal contraction broadcasts group coefficients instead of materializing their head expansion."""
+    inputs = _scan_inputs(2, 24)
+    with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as profile:
+        nemotron_h._document_chunk_scan(**inputs, **_scan_arguments())
+    assert all("repeat_interleave" not in event.key for event in profile.key_averages())
+
+
 def test_a_document_equals_itself_alone_and_the_whole_row_does_not():
     lengths = _LENGTHS
     inputs = _scan_inputs(1, sum(lengths), requires_grad=True)
