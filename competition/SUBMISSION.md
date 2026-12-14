@@ -4,6 +4,7 @@
 **Team lead:** `@Bireswar-Sett`
 **Candidate commit:** `a895a27eb198cc912acd731ee2fa70556aaa923d`
 **Base commit:** `f46dfdbb0bd1217101ed308fd449485d0602d01e`
+**Public fork branch:** `opt-nemotron-ep4`
 
 ## Summary
 
